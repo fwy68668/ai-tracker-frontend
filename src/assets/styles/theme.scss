@@ -1,0 +1,81 @@
+/* src/assets/styles/theme.scss */
+
+/* --- 浅色模式 (默认) --- */
+:root {
+  /* 品牌色 */
+  --primary-color: #165DFF;
+  --primary-color-hover: #4080FF;
+  --accent-color: #FF7D00; /* 活力橙 */
+
+  /* 背景与分层 */
+  --bg-body: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+
+  /* 文字与边框 */
+  --text-main: #1D2129;
+  --text-regular: #4E5969;
+  --text-secondary: #86909C;
+  --border-color: #E5E6EB;
+
+  /* 覆盖 Element Plus 核心变量 */
+  --el-color-primary: var(--primary-color);
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-page: var(--bg-body);
+  --el-text-color-primary: var(--text-main);
+  --el-text-color-regular: var(--text-regular);
+  --el-border-color: var(--border-color);
+
+  /* 动效过渡时长 */
+  --transition-base: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- 深色模式 --- */
+[data-theme='dark'] {
+  --primary-color: #3B82F6;
+  --primary-color-hover: #60A5FA;
+  --accent-color: #F97316;
+
+  /* 柔和深色，不死黑 */
+  --bg-body: #121212;
+  --bg-card: #1E1E1E;
+  --bg-sidebar: #1A1A1A;
+
+  --text-main: #E5E7EB;
+  --text-regular: #D1D5DB;
+  --text-secondary: #9CA3AF;
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  /* Element Plus 深色覆盖 */
+  --el-color-primary: var(--primary-color);
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-page: var(--bg-body);
+  --el-text-color-primary: var(--text-main);
+  --el-text-color-regular: var(--text-regular);
+  --el-border-color: var(--border-color);
+  --el-fill-color-blank: var(--bg-card);
+}
+
+/* 全局基础样式 */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 隐藏滚动条但保留滚动功能 (极客风) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
